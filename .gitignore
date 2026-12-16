@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment
+.env
+.env.local
+server/.env
+client/.env
+
+# Build outputs
+client/dist/
+dist/
+
+# Test & coverage
+coverage/
+.vitest/
+*.tmp
+
+# Local runtime data
+server/data/movies.json
+server/data/*.tmp
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

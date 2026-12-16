@@ -1,0 +1,6 @@
+node_modules
+dist
+client/dist
+coverage
+server/data/movies.json
+docs/TEST_RESULTS.md
