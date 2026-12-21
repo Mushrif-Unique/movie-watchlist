@@ -1,12 +1,4 @@
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 function CustomTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
@@ -33,13 +25,14 @@ export function GenreDistributionChart({ data }) {
 
   return (
     <div className="w-full" style={{ height: `${chartHeight}px` }}>
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer
+        width="100%"
+        height="100%"
+        minWidth={0}
+        initialDimension={{ width: 400, height: 240 }}
+      >
         <BarChart data={data} layout="vertical" margin={{ top: 8, right: 20, left: 10, bottom: 8 }}>
-          <CartesianGrid
-            stroke="var(--color-text)"
-            strokeOpacity={0.08}
-            horizontal={false}
-          />
+          <CartesianGrid stroke="var(--color-text)" strokeOpacity={0.08} horizontal={false} />
           <XAxis
             type="number"
             allowDecimals={false}
@@ -55,7 +48,10 @@ export function GenreDistributionChart({ data }) {
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'var(--color-text)', fillOpacity: 0.05 }} />
+          <Tooltip
+            content={<CustomTooltip />}
+            cursor={{ fill: 'var(--color-text)', fillOpacity: 0.05 }}
+          />
           <Bar dataKey="count" fill="var(--color-primary)" radius={[0, 6, 6, 0]} barSize={20} />
         </BarChart>
       </ResponsiveContainer>

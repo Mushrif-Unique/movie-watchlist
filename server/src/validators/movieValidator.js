@@ -308,7 +308,11 @@ export function validateListQuery(query = {}) {
 
   if (query.minRating !== undefined && query.minRating !== '') {
     const parsedMinRating = Number(query.minRating);
-    if (!Number.isInteger(parsedMinRating) || parsedMinRating < MIN_RATING || parsedMinRating > MAX_RATING) {
+    if (
+      !Number.isInteger(parsedMinRating) ||
+      parsedMinRating < MIN_RATING ||
+      parsedMinRating > MAX_RATING
+    ) {
       errors.push({
         field: 'minRating',
         message: `Must be an integer from ${MIN_RATING} to ${MAX_RATING}`,

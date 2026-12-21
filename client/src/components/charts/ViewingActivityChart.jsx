@@ -1,21 +1,11 @@
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 
 function CustomTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null;
   return (
     <div className="rounded-lg bg-background border border-text/20 px-3 py-2 text-xs text-text shadow-lg">
       <p className="font-semibold">{label}</p>
-      <p className="mt-0.5 text-rating">
-        {payload[0].value} watched
-      </p>
+      <p className="mt-0.5 text-rating">{payload[0].value} watched</p>
     </div>
   );
 }
@@ -31,7 +21,12 @@ export function ViewingActivityChart({ data }) {
 
   return (
     <div className="h-72 w-full">
-      <ResponsiveContainer width="100%" height="100%">
+      <ResponsiveContainer
+        width="100%"
+        height="100%"
+        minWidth={0}
+        initialDimension={{ width: 400, height: 260 }}
+      >
         <BarChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 16 }}>
           <CartesianGrid stroke="var(--color-text)" strokeOpacity={0.08} vertical={false} />
           <XAxis
@@ -50,7 +45,10 @@ export function ViewingActivityChart({ data }) {
             axisLine={false}
             tickLine={false}
           />
-          <Tooltip content={<CustomTooltip />} cursor={{ fill: 'var(--color-text)', fillOpacity: 0.05 }} />
+          <Tooltip
+            content={<CustomTooltip />}
+            cursor={{ fill: 'var(--color-text)', fillOpacity: 0.05 }}
+          />
           <Bar dataKey="count" fill="var(--color-rating)" radius={[6, 6, 0, 0]} maxBarSize={32} />
         </BarChart>
       </ResponsiveContainer>

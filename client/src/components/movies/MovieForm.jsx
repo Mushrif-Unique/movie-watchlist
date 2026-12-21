@@ -260,7 +260,10 @@ export function MovieForm({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label htmlFor="movie-director" className="block text-sm font-medium text-text mb-1.5">
+              <label
+                htmlFor="movie-director"
+                className="block text-sm font-medium text-text mb-1.5"
+              >
                 Director
               </label>
               <input
@@ -347,7 +350,10 @@ export function MovieForm({
             {form.status === 'WATCHED' ? (
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label htmlFor="movie-watched-date" className="block text-sm font-medium text-text">
+                  <label
+                    htmlFor="movie-watched-date"
+                    className="block text-sm font-medium text-text"
+                  >
                     Watched Date
                   </label>
                   {form.watchedDate ? (

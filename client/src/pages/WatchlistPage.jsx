@@ -9,7 +9,10 @@ import { EmptyState } from '../components/ui/EmptyState.jsx';
 
 export function WatchlistPage() {
   const [tab, setTab] = useState('ALL');
-  const queryParams = useMemo(() => ({ status: 'PLANNED,WATCHING', sort: 'addedDate', order: 'desc' }), []);
+  const queryParams = useMemo(
+    () => ({ status: 'PLANNED,WATCHING', sort: 'addedDate', order: 'desc' }),
+    []
+  );
 
   const { movies, loading, error, updatingIds, reload, toggleFavorite, changeStatus } =
     useMoviesCollection(queryParams);

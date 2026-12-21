@@ -3,7 +3,9 @@ import { apiClient } from './client.js';
 export const moviesApi = {
   async list(params = {}) {
     const cleanParams = Object.fromEntries(
-      Object.entries(params).filter(([, value]) => value !== undefined && value !== null && value !== '')
+      Object.entries(params).filter(
+        ([, value]) => value !== undefined && value !== null && value !== ''
+      )
     );
     const response = await apiClient.get('/movies', { params: cleanParams });
     return response.data;

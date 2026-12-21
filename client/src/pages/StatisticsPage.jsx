@@ -103,9 +103,7 @@ export function StatisticsPage() {
                 </p>
                 <Award className="h-5 w-5 text-primary" aria-hidden="true" />
               </div>
-              <p className="mt-3 text-3xl font-bold text-text truncate">
-                {stats.topGenre || '—'}
-              </p>
+              <p className="mt-3 text-3xl font-bold text-text truncate">{stats.topGenre || '—'}</p>
               <p className="mt-1 text-xs text-text/65">
                 Completion rate: {stats.completionRate}% ({stats.statusCounts.WATCHED} watched)
               </p>
@@ -119,9 +117,7 @@ export function StatisticsPage() {
                 <Heart className="h-5 w-5 text-primary" aria-hidden="true" />
               </div>
               <p className="mt-3 text-3xl font-bold text-text">
-                {stats.averageDurationMinutes
-                  ? formatDuration(stats.averageDurationMinutes)
-                  : '—'}
+                {stats.averageDurationMinutes ? formatDuration(stats.averageDurationMinutes) : '—'}
               </p>
               <p className="mt-1 text-xs text-text/65">
                 {stats.favoriteCount} favorite{stats.favoriteCount === 1 ? '' : 's'} saved

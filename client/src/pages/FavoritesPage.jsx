@@ -51,9 +51,7 @@ export function FavoritesPage() {
                 key={movie.id}
                 movie={movie}
                 isUpdating={busy}
-                onToggleFavorite={(target) =>
-                  toggleFavorite(target, { removeOnUnfavorite: true })
-                }
+                onToggleFavorite={(target) => toggleFavorite(target, { removeOnUnfavorite: true })}
                 footer={
                   <button
                     type="button"

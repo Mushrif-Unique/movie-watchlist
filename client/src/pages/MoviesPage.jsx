@@ -135,13 +135,13 @@ export function MoviesPage() {
 
   const hasActiveFilters = Boolean(
     urlSearch ||
-      yearInput ||
-      genre ||
-      status ||
-      minRating ||
-      favorite ||
-      sort !== 'addedDate' ||
-      order !== 'desc'
+    yearInput ||
+    genre ||
+    status ||
+    minRating ||
+    favorite ||
+    sort !== 'addedDate' ||
+    order !== 'desc'
   );
 
   function handleClearFilters() {
@@ -158,7 +158,9 @@ export function MoviesPage() {
         <div>
           <h1 className="text-2xl font-bold text-text">All Movies</h1>
           <p className="mt-1 text-sm text-text/75">
-            {loading ? 'Loading your catalog...' : `${movies.length} movie${movies.length === 1 ? '' : 's'} shown`}
+            {loading
+              ? 'Loading your catalog...'
+              : `${movies.length} movie${movies.length === 1 ? '' : 's'} shown`}
           </p>
         </div>
 

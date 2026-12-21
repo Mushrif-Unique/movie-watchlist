@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import {
   BarChart3,
@@ -56,6 +56,7 @@ function NavLinksList({ onNavigate }) {
 
 export function AppLayout() {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const closeDrawerBtnRef = useRef(null);
   const location = useLocation();
 
   useEffect(() => {
@@ -64,6 +65,7 @@ export function AppLayout() {
 
   useEffect(() => {
     if (!drawerOpen) return undefined;
+    closeDrawerBtnRef.current?.focus();
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
         setDrawerOpen(false);
@@ -164,6 +166,7 @@ export function AppLayout() {
                 <span className="text-lg font-bold">CineLog</span>
               </div>
               <button
+                ref={closeDrawerBtnRef}
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close navigation menu"

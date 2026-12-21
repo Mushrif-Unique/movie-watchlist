@@ -252,9 +252,7 @@ describe('Movie frontend flows', () => {
 
     await user.selectOptions(screen.getByLabelText(/Genre/i), 'Sci-Fi');
     await waitFor(() => {
-      expect(moviesApi.list).toHaveBeenLastCalledWith(
-        expect.objectContaining({ genre: 'Sci-Fi' })
-      );
+      expect(moviesApi.list).toHaveBeenLastCalledWith(expect.objectContaining({ genre: 'Sci-Fi' }));
     });
 
     await user.click(screen.getByRole('button', { name: /Clear filters/i }));

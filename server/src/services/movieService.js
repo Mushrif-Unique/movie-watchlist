@@ -73,7 +73,10 @@ export const movieService = {
       if (filters.statuses !== null && !filters.statuses.includes(movie.status)) {
         return false;
       }
-      if (filters.minRating !== null && (movie.rating === null || movie.rating < filters.minRating)) {
+      if (
+        filters.minRating !== null &&
+        (movie.rating === null || movie.rating < filters.minRating)
+      ) {
         return false;
       }
       if (filters.favorite !== null && movie.isFavorite !== filters.favorite) {

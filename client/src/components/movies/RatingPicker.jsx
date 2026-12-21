@@ -16,10 +16,7 @@ export function RatingBadge({ rating }) {
 }
 
 export function RatingPicker({ value, onChange, disabled = false, label = 'Rating (1 to 10)' }) {
-  const ratings = Array.from(
-    { length: MAX_RATING - MIN_RATING + 1 },
-    (_, idx) => MIN_RATING + idx
-  );
+  const ratings = Array.from({ length: MAX_RATING - MIN_RATING + 1 }, (_, idx) => MIN_RATING + idx);
 
   return (
     <div>
